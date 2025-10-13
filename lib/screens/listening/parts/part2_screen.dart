@@ -37,127 +37,127 @@ class _Part2ScreenState extends State<Part2Screen> {
 final List<Map<String, dynamic>> _questions = [
   {
     'id': 7,
-    'audioUrl': 'audio/listening/part2/part2_q7.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q7.mp3',
     'correctAnswer': 'C', // <-- Thay đáp án đúng ở đây
   },
   {
     'id': 8,
-    'audioUrl': 'audio/listening/part2/part2_q8.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q8.mp3',
     'correctAnswer': 'B', // <-- Thay đáp án đúng ở đây
   },
   {
     'id': 9,
-    'audioUrl': 'audio/listening/part2/part2_q9.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q9.mp3',
     'correctAnswer': 'A', // <-- Thay đáp án đúng ở đây
   },
   {
     'id': 10,
-    'audioUrl': 'audio/listening/part2/part2_q10.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q10.mp3',
     'correctAnswer': 'B',
   },
   {
     'id': 11,
-    'audioUrl': 'audio/listening/part2/part2_q11.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q11.mp3',
     'correctAnswer': 'C',
   },
   {
     'id': 12,
-    'audioUrl': 'audio/listening/part2/part2_q12.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q12.mp3',
     'correctAnswer': 'B',
   },
   {
     'id': 13,
-    'audioUrl': 'audio/listening/part2/part2_q13.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q13.mp3',
     'correctAnswer': 'A',
   },
   {
     'id': 14,
-    'audioUrl': 'audio/listening/part2/part2_q14.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q14.mp3',
     'correctAnswer': 'B',
   },
   {
     'id': 15,
-    'audioUrl': 'audio/listening/part2/part2_q15.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q15.mp3',
     'correctAnswer': 'B',
   },
   {
     'id': 16,
-    'audioUrl': 'audio/listening/part2/part2_q16.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q16.mp3',
     'correctAnswer': 'A',
   },
   {
     'id': 17,
-    'audioUrl': 'audio/listening/part2/part2_q17.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q17.mp3',
     'correctAnswer': 'C',
   },
   {
     'id': 18,
-    'audioUrl': 'audio/listening/part2/part2_q18.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q18.mp3',
     'correctAnswer': 'B',
   },
   {
     'id': 19,
-    'audioUrl': 'audio/listening/part2/part2_q19.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q19.mp3',
     'correctAnswer': 'C',
   },
   {
     'id': 20,
-    'audioUrl': 'audio/listening/part2/part2_q20.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q20.mp3',
     'correctAnswer': 'A',
   },
   {
     'id': 21,
-    'audioUrl': 'audio/listening/part2/part2_q21.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q21.mp3',
     'correctAnswer': 'B',
   },
   {
     'id': 22,
-    'audioUrl': 'audio/listening/part2/part2_q22.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q22.mp3',
     'correctAnswer': 'C',
   },
   {
     'id': 23,
-    'audioUrl': 'audio/listening/part2/part2_q23.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q23.mp3',
     'correctAnswer': 'B',
   },
   {
     'id': 24,
-    'audioUrl': 'audio/listening/part2/part2_q24.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q24.mp3',
     'correctAnswer': 'A',
   },
   {
     'id': 25,
-    'audioUrl': 'audio/listening/part2/part2_q25.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q25.mp3',
     'correctAnswer': 'C',
   },
   {
     'id': 26,
-    'audioUrl': 'audio/listening/part2/part2_q26.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q26.mp3',
     'correctAnswer': 'A',
   },
   {
     'id': 27,
-    'audioUrl': 'audio/listening/part2/part2_q27.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q27.mp3',
     'correctAnswer': 'C',
   },
   {
     'id': 28,
-    'audioUrl': 'audio/listening/part2/part2_q28.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q28.mp3',
     'correctAnswer': 'A',
   },
   {
     'id': 29,
-    'audioUrl': 'audio/listening/part2/part2_q29.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q29.mp3',
     'correctAnswer': 'B',
   },
   {
     'id': 30,
-    'audioUrl': 'audio/listening/part2/part2_q30.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q30.mp3',
     'correctAnswer': 'C',
   },
   {
     'id': 31,
-    'audioUrl': 'audio/listening/part2/part2_q31.mp3',
+    'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q31.mp3',
     'correctAnswer': 'A',
   },
 ];

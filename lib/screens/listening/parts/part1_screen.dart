@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'dart:async';
-
+import '../../../services/data_service.dart';
+import '../../../services/firebase_service.dart';
 class Part1Screen extends StatefulWidget {
   final int timeLimit;
+  final List<Map<String, dynamic>>? questions; // ← Có thể null nếu dùng hard-code
 
   const Part1Screen({
     Key? key,
     this.timeLimit = 0,
+    this.questions, // ← Optional
   }) : super(key: key);
 
   @override
@@ -32,48 +35,53 @@ class _Part1ScreenState extends State<Part1Screen> {
   Map<int, String> _userAnswers = {};
   Map<int, bool> _markedQuestions = {};
   
-  final List<Map<String, dynamic>> _questions = [
-    {
-      'id': 1,
-      'imageUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q1.png',
-      'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q1.mp3',
-      'correctAnswer': 'B',
-    },
-    {
-      'id': 2,
-      'imageUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q2.png',
-      'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q2.mp3',
-      'correctAnswer': 'C',
-    },
-    {
-      'id': 3,
-      'imageUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q3.png',
-      'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q3.mp3',
-      'correctAnswer': 'A',
-    },
-    {
-      'id': 4,
-      'imageUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q4.png',
-      'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q4.mp3',
-      'correctAnswer': 'D',
-    },
-    {
-      'id': 5,
-      'imageUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q5.png',
-      'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q5.mp3',
-      'correctAnswer': 'B',
-    },
-    {
-      'id': 6,
-      'imageUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q6.png',
-      'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q6.mp3',
-      'correctAnswer': 'C',
-    },
-  ];
+  // ✅ DÙNG questions từ widget hoặc fallback hard-code
+  late final List<Map<String, dynamic>> _questions;
 
   @override
   void initState() {
     super.initState();
+    
+    // ✅ INIT QUESTIONS
+    _questions = widget.questions ?? [
+      {
+        'id': 1,
+        'imageUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q1.png',
+        'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q1.mp3',
+        'correctAnswer': 'B',
+      },
+      {
+        'id': 2,
+        'imageUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q2.png',
+        'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q2.mp3',
+        'correctAnswer': 'C',
+      },
+      {
+        'id': 3,
+        'imageUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q3.png',
+        'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q3.mp3',
+        'correctAnswer': 'A',
+      },
+      {
+        'id': 4,
+        'imageUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q4.png',
+        'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q4.mp3',
+        'correctAnswer': 'D',
+      },
+      {
+        'id': 5,
+        'imageUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q5.png',
+        'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q5.mp3',
+        'correctAnswer': 'B',
+      },
+      {
+        'id': 6,
+        'imageUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q6.png',
+        'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q6.mp3',
+        'correctAnswer': 'C',
+      },
+    ];
+    
     _setupAudioListeners();
     _initializeTimer();
     _initAudio();
@@ -509,15 +517,41 @@ class _Part1ScreenState extends State<Part1Screen> {
     }
   }
 
-  void _finishTest() {
+  // ✅ UPDATED: Save to Firebase + Update Streak
+  Future<void> _finishTest() async {
     _countdownTimer?.cancel();
     
+    // Calculate score
     int correctCount = 0;
     for (int i = 0; i < _questions.length; i++) {
       if (_userAnswers[i] == _questions[i]['correctAnswer']) {
         correctCount++;
       }
     }
+    
+    // ✅ SAVE TO FIREBASE + SQFLITE
+    try {
+      if (FirebaseService.isLoggedIn) {
+        await DataService.saveTestResult(
+          part: 'part1',
+          testId: 1, // TODO: Get from test config
+          score: correctCount,
+          total: _questions.length,
+        );
+
+        await DataService.updateStreak();
+        
+        print('✅ Result saved to Firebase & SQLite');
+      } else {
+        print('⚠️ Not logged in - result not saved');
+      }
+    } catch (e) {
+      print('❌ Error saving result: $e');
+      // Still show result even if save fails
+    }
+    
+    // Show result dialog
+    if (!mounted) return;
     
     showDialog(
       context: context,
@@ -545,6 +579,16 @@ class _Part1ScreenState extends State<Part1Screen> {
                 color: Colors.grey[600],
               ),
             ),
+            if (FirebaseService.isLoggedIn) ...[
+              const SizedBox(height: 12),
+              const Text(
+                '✅ Kết quả đã được lưu',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Colors.green,
+                ),
+              ),
+            ],
           ],
         ),
         actions: [
