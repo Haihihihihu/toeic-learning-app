@@ -1,12 +1,10 @@
+// lib/screens/main_screen.dart
 import 'package:flutter/material.dart';
-import 'package:convex_bottom_bar/convex_bottom_bar.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import '../config/colors.dart';
-import '../services/auth_service.dart';
-import 'home/home_screen.dart';
+import 'home/home_screen.dart'; // ✅ Thêm import
 import 'practice/practice_screen.dart';
-import 'statistics/statistics_screen.dart';
-import 'history/history_screen.dart';
-import 'profile/profile_screen.dart';
+import 'auth/profile_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -15,76 +13,54 @@ class MainScreen extends StatefulWidget {
   State<MainScreen> createState() => _MainScreenState();
 }
 
-class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
+class _MainScreenState extends State<MainScreen> {
   int _selectedIndex = 0;
-  
-  // Keys để force rebuild screens
-  
-  final GlobalKey<ProfileScreenState> _profileKey = GlobalKey();
 
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    super.dispose();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      // Refresh khi app quay lại foreground
-      setState(() {});
-    }
-  }
-
-  // Rebuild screens khi cần
-  void _refreshScreens() {
-    setState(() {});
-  }
-
-  List<Widget> get _screens => [
-    const HomeScreen(),
+  final List<Widget> _screens = [
+    const HomeScreen(), // ✅ Thay đổi từ placeholder
     const PracticeScreen(),
-    const StatisticsScreen(),
-    const HistoryScreen(),
-    ProfileScreen(
-      key: _profileKey,
-      onLoginSuccess: _refreshScreens, // ← Callback để refresh
-    ),
+    Container(), // Stats (Coming soon)
+    Container(), // History (Coming soon)
+    const ProfileScreen(),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: _screens,
-      ),
-      bottomNavigationBar: ConvexAppBar(
-        style: TabStyle.reactCircle,
-        backgroundColor: AppColors.primary,
-        activeColor: Colors.white,
-        color: Colors.white70,
-        height: 60,
-        elevation: 8,
+      body: _screens[_selectedIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _selectedIndex,
+        onTap: (index) => setState(() => _selectedIndex = index),
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: AppColors.primary,
+        unselectedItemColor: Colors.grey,
         items: const [
-          TabItem(icon: Icons.home_rounded, title: 'Home'),
-          TabItem(icon: Icons.school_rounded, title: 'Practice'),
-          TabItem(icon: Icons.bar_chart_rounded, title: 'Stats'),
-          TabItem(icon: Icons.history_rounded, title: 'History'),
-          TabItem(icon: Icons.person_rounded, title: 'Profile'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_outlined),
+            activeIcon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.school_outlined),
+            activeIcon: Icon(Icons.school),
+            label: 'Practice',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.bar_chart_outlined),
+            activeIcon: Icon(Icons.bar_chart),
+            label: 'Stats',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.history_outlined),
+            activeIcon: Icon(Icons.history),
+            label: 'History',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_outline),
+            activeIcon: Icon(Icons.person),
+            label: 'Profile',
+          ),
         ],
-        initialActiveIndex: _selectedIndex,
-        onTap: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
       ),
     );
   }
